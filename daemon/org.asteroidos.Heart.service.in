@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.asteroidos.Heart
+Exec=@LIBEXEC@/heartd
+SystemdService=heartd.service

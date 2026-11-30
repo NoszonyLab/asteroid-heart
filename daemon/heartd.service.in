@@ -1,0 +1,17 @@
+[Unit]
+Description=Measures the heart rate
+ConditionUser=!root
+After=dbus.socket
+StartLimitIntervalSec=120
+StartLimitBurst=6
+
+[Service]
+Type=dbus
+BusName=org.asteroidos.Heart
+ExecStart=@LIBEXEC@/heartd
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
