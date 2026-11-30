@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Categories=Applications;
+Exec=asteroid-heart
+Icon=ios-pulse
+X-Asteroid-Center-Color=#B3203A
+X-Asteroid-Outer-Color=#1A0307
