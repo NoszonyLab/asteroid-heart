@@ -1,0 +1,35 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install dependencies
+        run: |
+          dnf -y install --setopt=install_weak_deps=False gcc-c++ cmake ninja-build qt6-qtbase-devel \
+            qt6-qtdeclarative-devel sqlite-devel doctest-devel dbus-daemon \
+            python3 python3-dbus python3-gobject procps-ng
+
+      - name: Build
+        run: |
+          cmake -S . -B build -G Ninja -DSTANDALONE=ON -DWITH_SENSORFW=OFF -DWITH_KEEPALIVE=OFF
+          cmake --build build
+
+      - name: Test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ctest --test-dir build --output-on-failure
