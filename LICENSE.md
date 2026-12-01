@@ -9,3 +9,7 @@ It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; 
 The full license text is in [`COPYING`](COPYING).
 
 SPDX-License-Identifier: `GPL-3.0-or-later`
+
+## Third-party components
+
+The build files of `app/` follow those of [asteroid-music](https://github.com/AsteroidOS/asteroid-music) by the AsteroidOS project, licensed under the GNU General Public License, version 3 or later.

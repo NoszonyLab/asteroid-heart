@@ -28,4 +28,5 @@ sdk_cmake . "$sdk_work/build" "$root" -DBUILD_TESTING=OFF -DUSER_UNIT_DIR=lib/sy
     -DKEEPALIVE_ROOT="$keepalive/usr"
 mkdir -p "$root/usr/lib/systemd/user/default.target.wants"
 ln -s ../heartd.service "$root/usr/lib/systemd/user/default.target.wants/heartd.service"
+sdk_text "$root" asteroid-heart COPYING
 sdk_ipk .github/packages/asteroid-heart "$root" "$version" "$out"
